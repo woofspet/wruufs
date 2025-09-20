@@ -14,3 +14,4 @@ coverage
 .env.production.local
 *.log
 uploads
+package-lock-json
