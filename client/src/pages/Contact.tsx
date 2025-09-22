@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import "./Contact.css";
+import ScrollToTopButton from "../components/ScrollToTopButton";
 
 const FAQItem: React.FC<{ question: string; answer: string }> = ({
   question,
@@ -131,6 +132,7 @@ const Contact: React.FC = () => {
           />
         </ul>
       </motion.div>
+      <ScrollToTopButton />
     </section>
   );
 };

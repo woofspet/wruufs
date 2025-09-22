@@ -10,7 +10,7 @@ interface Product {
 }
 
 const Home = () => {
-  // ✅ Static local data instead of backend fetch
+  // Static local data instead of backend fetch
   const products: Product[] = [
     {
       id: 1,
@@ -37,7 +37,7 @@ const Home = () => {
 
   const [current, setCurrent] = useState(0);
 
-  // ⏱ Rotate images every 5 seconds
+  // Rotate images every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => (prev + 1) % products.length);

@@ -5,7 +5,7 @@
   padding-bottom: 5rem;
   scroll-margin-top: 5rem;
   /* background:     linear-gradient(to bottom right, #c0d1e6, #d5c4e5, #eedae4); */
-  background-color: #a3bddc;
+  background-color: #becedb;
 }
 
 /* Container */
@@ -42,6 +42,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2rem;
+  /* border: 2px solid #041b34; */
 }
 
 .product-card-wrapper {
@@ -159,20 +160,61 @@
   padding: 1rem;
 }
 
+
 .flip-card-back {
-  background: #dedfe5;
-  /* color: white; */
+  /* Set the background image and its properties */
+  background-image: url('/dogs/card_1.jpeg'); /* Replace with your image path */
+  background-size: cover; /* This makes the image cover the entire card */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents the image from tiling */
+  
+  /* Add a subtle dark overlay for better text readability */
+  background-color: rgba(0, 0, 0, 0.4); 
+  
+  /* Use a backdrop filter for a frosted glass effect */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); /* For Safari support */
+  
+  /* Make the card slightly transparent */
+  opacity: 0.9;
+  
+  /* Keep all other styling the same */
   transform: rotateY(180deg);
   padding: 1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center; /* Center content horizontally */
+  color: #fff; /* Ensure text is white for contrast */
+}
+
+.flip-card-back .product-desc,
+.flip-card-back .view-more-btn {
+  z-index: 1; /* Bring text and button to the front */
 }
 
 .flip-card-back .product-desc {
   margin-bottom: 1rem;
 }
 
+/* --- New CSS for specific colors --- */
+.flip-card-back.blue-back {
+  background-image: url('/dogs/flip_back.png'); /* Add your image path */
+  background-color: #2b57c793;
+  color: #fff;
+}
+
+.flip-card-back.pink-back {
+  background-image: url('/dogs/flip_back.png'); /* Add your image path */
+  background-color: rgba(236, 72, 153, 0.4);
+  color: #fff;
+}
+
+.flip-card-back.purple-back {
+  background-image: url('/dogs/flip_back.png'); /* Add your image path */
+  background-color: rgba(65, 37, 87, 0.824);
+  color: #fff;
+}
 
 /* View More Button */
 /* View More Button - Narrower */
@@ -191,8 +233,29 @@
   text-align: center;
 }
 
-.view-more-btn:hover {
-  background-color: #0b2880;
+/* --- Button Colors for Each Card --- */
+.flip-card-back.blue-back .view-more-btn {
+  background-color: #1e40af; /* A deep blue for the blue card */
+}
+
+.flip-card-back.blue-back .view-more-btn:hover {
+  background-color: #152d75;
+}
+
+.flip-card-back.pink-back .view-more-btn {
+  background-color: #ec4899; /* A vibrant pink for the pink card */
+}
+
+.flip-card-back.pink-back .view-more-btn:hover {
+  background-color: #d12e75;
+}
+
+.flip-card-back.purple-back .view-more-btn {
+  background-color: #785b83; /* A deep purple for the purple card */
+}
+
+.flip-card-back.purple-back .view-more-btn:hover {
+  background-color: #5a4261;
 }
 
 
@@ -264,34 +327,6 @@
   right: 3rem;
 }
 
-/* ✅ Mobile adjustments */
-@media (max-width: 768px) {
-  .products-top-section {
-    height: 200px;
-    padding: 0 1rem;
-  }
-  .products-top-heading {
-    font-size: 1.8rem;
-  }
-  .top-left-image,
-  .top-right-image {
-    width: 70px;
-    height: auto;
-  }
-}
-
-@media (max-width: 480px) {
-  .products-top-section {
-    height: 160px;
-  }
-  .products-top-heading {
-    font-size: 1.5rem;
-  }
-  .top-left-image,
-  .top-right-image {
-    display: none; /* hide on very small screens */
-  }
-}
 /* Filter Bar */
 .filter-bar {
   display: flex;
@@ -464,3 +499,39 @@
   margin-top: 0.5rem;
   line-height: 1.3rem;
 }
+
+/* ✅ Mobile adjustments */
+/* === Flip Card: shrink nicely on tablets/phones === */
+@media (max-width: 768px) {
+  .flip-card {
+    width: 90%;            /* instead of fixed 330px */
+    max-width: 320px;
+    height: auto;          /* allow height to grow with content */
+    margin: 0 auto;
+  }
+  .flip-card-inner {
+    min-height: 360px;     /* give enough space for text */
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 400px) {
+  .flip-card {
+    max-width: 280px;
+  }
+  .product-title {
+    font-size: 1rem;
+  }
+}
+
+/* === Controls row spacing on tiny screens === */
+@media (max-width: 480px) {
+  .controls-row {
+    padding: 0 .25rem;
+  }
+  .controls-row .filter-btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 0;
+  }
+}
+

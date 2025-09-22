@@ -2,21 +2,31 @@ import React from "react";
 import { FaInstagram, FaEnvelope as FaMail ,FaWhatsapp} from "react-icons/fa";
 import { Link } from "react-router-dom";
 import "./Footer.css";
+// import dotenv from "dotenv";
+// dotenv.config();
 
 
 const socialLinks = [
   {
     icon: <FaInstagram />,
-    href: "https://instagram.com/wruufs.india",
+    href: `https://www.instagram.com/${import.meta.env.VITE_WRUUFS_INSTAGRAM}`,
     label: "Instagram",
   },
-  { icon: <FaMail />, href: "mailto:contact@wruufs.com", label: "Email" },
-  { icon: <FaWhatsapp />, href: "/", label: "Whatsapp" },
+  {
+    icon: <FaMail />,
+    href: `mailto:${import.meta.env.VITE_WRUUFS_EMAIL}`,
+    label: "Email",
+  },
+  {
+    icon: <FaWhatsapp />,
+    href: `https://wa.me/${import.meta.env.VITE_WRUUFS_CONTACT_NUMBER}`,
+    label: "Whatsapp",
+  },
 ];
 
 const productLinks = [
   { name: "Our Products", href: "/products" },
-  { name: "Pet Parenting", href: "/tips" },
+  { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -41,10 +51,17 @@ const Footer = () => {
         <div className="footer-about">
           <h3>About Us</h3>
           <p>
-            Wruufs is committed to providing high-quality products and
-            nutritious food for pets worldwide. It started with the idea of
-            delivering the best for our furry friends…
-            <Link to="/about">Read More</Link>
+            Wruufs is on a mission to deliver the best for pets everywhere. Our
+            journey began with a simple idea: to provide high-quality,
+            nutritious food for our furry friends....
+            <Link
+              to="/about"
+              onClick={() =>
+                window.scrollTo({ top: 0, left: 0, behavior: "smooth" })
+              }
+            >
+              Read More
+            </Link>
           </p>
         </div>
 
@@ -55,7 +72,14 @@ const Footer = () => {
             <ul>
               {productLinks.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.href}>{link.name}</Link>
+                  <Link
+                    to={link.href}
+                    onClick={() =>
+                      window.scrollTo({ top: 0, left: 0, behavior: "smooth" })
+                    }
+                  >
+                    {link.name}
+                  </Link>
                 </li>
               ))}
             </ul>

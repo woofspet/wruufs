@@ -2,6 +2,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { productsData } from "./Products";
 import "./ProductDetails.css";
+import ScrollToTopButton from "../components/ScrollToTopButton";
 
 // Ingredient details
 const ingredientDetails: Record<string, { img: string; benefit: string }> = {
@@ -123,6 +124,7 @@ const ProductDetails: React.FC = () => {
           })}
         </div>
       </div>
+      <ScrollToTopButton />
     </section>
   );
 };

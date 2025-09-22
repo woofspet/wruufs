@@ -25,7 +25,7 @@
   inset: 0;
   width: 100%; /* don’t overflow on mobile */
   height: 100%;
-  object-fit: cover; /* cover looks better on all screens */
+  object-fit:contain; /* cover looks better on all screens */
   opacity: 0;
   transition: opacity 1s ease-in-out;
 }
